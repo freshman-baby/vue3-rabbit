@@ -5,7 +5,7 @@
             <!-- 导航区域 -->
             <ul class="app-header-nav">
                 <li v-for="item in categoryStore.categoryList" :key="item.id">
-                    <RouterLink active-class="active" to="/">
+                    <RouterLink to="/">
                         {{ item.name }}
                     </RouterLink>
                 </li>
@@ -23,6 +23,10 @@
 import { useScroll } from '@vueuse/core';
 
 const { y } = useScroll(window)
+
+// 使用pinia中的数据
+import { useCategoryStore } from '@/stores/category';
+const categoryStore = useCategoryStore()
 
 </script>
 

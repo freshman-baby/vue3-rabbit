@@ -5,7 +5,7 @@
                 <RouterLink to="/">小兔鲜</RouterLink>
             </h1>
             <ul class="app-header-nav">
-                <li class="home" v-for="item in categoryList" :key="item.id">
+                <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
                     <router-link to="/">{{ item.name }}</router-link>
                 </li>
             </ul>
@@ -20,22 +20,8 @@
 </template>
 
 <script setup lang='js'>
-    import {getCategoryAPI} from '@/apis/layout'
-    import { onMounted, ref } from 'vue';
-
-    const categoryList = ref([])
-
-    const getCategory = async ()=>{
-
-        let res = await getCategoryAPI()
-        console.log(res);
-        categoryList.value = res.data.result
-        
-    }
-
-    onMounted(()=>{
-        getCategory()
-    })
+    import { useCategoryStore } from '@/stores/category';
+    const categoryStore = useCategoryStore()
 </script>
 
 <style scoped lang='scss'>
