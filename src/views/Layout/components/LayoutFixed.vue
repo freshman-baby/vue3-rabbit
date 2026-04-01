@@ -4,6 +4,9 @@
             <RouterLink class="logo" to="/" />
             <!-- 导航区域 -->
             <ul class="app-header-nav">
+                <li>
+                    <router-link>首页</router-link>
+                </li>
                 <li v-for="item in categoryStore.categoryList" :key="item.id">
                     <RouterLink to="/">
                         {{ item.name }}

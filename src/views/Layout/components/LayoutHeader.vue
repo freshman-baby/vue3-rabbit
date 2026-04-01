@@ -5,7 +5,10 @@
                 <RouterLink to="/">小兔鲜</RouterLink>
             </h1>
             <ul class="app-header-nav">
-                <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
+                <li>
+                    <router-link>首页</router-link>
+                </li>
+                <li v-for="item in categoryStore.categoryList" :key="item.id">
                     <router-link to="/">{{ item.name }}</router-link>
                 </li>
             </ul>
