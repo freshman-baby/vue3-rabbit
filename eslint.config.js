@@ -24,4 +24,12 @@ export default defineConfig([
   ...pluginVue.configs['flat/essential'],
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
+
+  {
+    rules: {
+      // 加上这一行，关闭组件名多单词校验
+      'vue/multi-word-component-names': 'off'
+    }
+  }
+
 ])
