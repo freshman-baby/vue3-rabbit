@@ -13,16 +13,28 @@ export default defineConfig({
   plugins: [
     vue(),
     vueDevTools(),
-     AutoImport({
+    AutoImport({
       resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [ElementPlusResolver()],
-    }),
+      resolvers: [
+        ElementPlusResolver({
+          importStyle: 'sass' // 👈 必须写，才能自定义主题
+        })
+      ]
+    })
   ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // 只允许这一行，不能多写任何代码！
+        additionalData: `@use "@/styles/element/index.scss" as *;`
+      }
+    }
+  }
 })
