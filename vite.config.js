@@ -33,7 +33,10 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         // 只允许这一行，不能多写任何代码！
-        additionalData: `@use "@/styles/element/index.scss" as *;`
+        additionalData: `
+        @use "@/styles/element/index.scss" as *;
+        @use "@/styles/var.scss" as *;
+        `
       }
     }
   }
