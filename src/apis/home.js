@@ -15,10 +15,18 @@ export const findNewAPI = ()=>{
 
 }
 
-
+// 人气推荐
 export const findHotAPI = ()=>{
     return httpInstance({
         url:'/home/hot'
     })
 
 }
+
+export const getGoodsAPI = ()=>{
+    return httpInstance({
+        url:'/home/goods'
+    })
+
+}
+

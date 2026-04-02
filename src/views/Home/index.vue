@@ -6,16 +6,6 @@
     <HomeNew/>
     <HomeHot/>
     <HomeProduct/>
-    <HomePanel title="新鲜好物" sub-title="新鲜好物好多商品">
-        <div>
-            我是新鲜好物
-        </div>
-    </HomePanel>
-    <HomePanel title="人气推荐" sub-title="人气推荐好多商品">
-        <div>
-            我是人气推荐
-        </div>
-    </HomePanel>
 </template>
     
 <script setup lang='js'>
@@ -24,7 +14,6 @@
     import HomeNew from './components/HomeNew.vue';
     import HomeHot from './components/HomeHot.vue';
     import HomeProduct from './components/HomeProduct.vue';
-    import HomePanel from './components/HomePanel.vue';
 </script>
     
 <style>

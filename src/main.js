@@ -8,7 +8,7 @@ import router from './router'
 import '@/styles/common.scss'
 
 // 引入懒加载指令插件并且注册
-import { lazyPlugin, LazyPlugin } from '@/directives/index'
+import { lazyPlugin } from '@/directives/index'
 
 const app = createApp(App)
 
