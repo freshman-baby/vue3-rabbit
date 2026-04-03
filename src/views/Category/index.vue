@@ -9,15 +9,15 @@
                 </el-breadcrumb>
             </div>
         </div>
-
-        <!-- <div class="home-banner">
+        <!-- 轮播图 -->
+        <div class="home-banner">
             <el-carousel height="500px">
                 <el-carousel-item v-for="item in bannerList" :key="item.id">
                     <img :src="item.imgUrl" alt="">
                 </el-carousel-item>
             </el-carousel>
         </div>
-        <div class="sub-list">
+        <!-- <div class="sub-list">
             <h3>全部分类</h3>
             <ul>
                 <li v-for="i in categoryData.children" :key="i.id">
@@ -42,6 +42,7 @@
 
 <script setup lang='js'>
 import { getCategoryAPI } from '@/apis/category';
+import { getBannerAPI } from '@/apis/home';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router'
 
@@ -56,6 +57,22 @@ const getCategory = async ()=>{
 }
 
 onMounted(()=>getCategory())
+
+// 获取banner
+
+const bannerList = ref([])
+
+const getBanner = async ()=>{
+    const res = await getBannerAPI({
+        distributionSite:'2'
+    })
+    
+    bannerList.value = res.data.result
+}
+
+onMounted(()=>{
+    getBanner()
+})
 
 </script>
 
