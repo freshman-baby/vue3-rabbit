@@ -17,7 +17,7 @@
                 <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
             </el-tabs>
 
-            <div class="body" v-infinite-scroll="load">
+            <div class="body" v-infinite-scroll="load" :infinite-scroll-disabled='disabled'>
                 <!-- 商品列表-->
                 <Goodstem v-for="goods in goodList" :goods="goods" :key="goods.id" />
             </div>
@@ -66,6 +66,21 @@ const tabChange = ()=>{
     getGoodList()
 }
     
+// 加载更多
+const disabled = ref(false)
+const load = async ()=>{
+    // 获取下一页的数据
+    reqData.value.page++
+    const res = await getSubCategoryAPI(reqData.value)
+
+    goodList.value = [...goodList.value,...res.data.result.items]
+
+    // 加载完毕停止监听
+    if(res.data.result.items.length === 0){
+        disabled.value = true
+    }
+
+}
 </script>
     
 <style lang="scss" scoped>
