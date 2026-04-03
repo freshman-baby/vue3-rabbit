@@ -41,44 +41,19 @@
 </template>
 
 <script setup lang='js'>
-import { getCategoryAPI } from '@/apis/category';
-import { getBannerAPI } from '@/apis/home';
-import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router'
 import Goodstem from '../Home/components/Goodstem.vue'
-import { onBeforeRouteUpdate } from 'vue-router';
+import { usrBanner } from './composables/useBanner';
+import { usrCategory } from './composables/usrCategory';
+
+const { bannerList } = usrBanner()
+const { categoryData } = usrCategory()
 
 // 获取数据
-const categoryData = ref({})
-const route = useRoute()
 
-const getCategory = async (id = route.params.id) => {
-    const res = await getCategoryAPI(id)
-    categoryData.value = res.data.result
-
-}
-onMounted(() => getCategory())
-// 目标：路由参数变化的时候 可以把分类数据接口重新发送
-onBeforeRouteUpdate((to) => {
-    // 存在问题：使用最新的路由参数请求最新的分类数据
-    getCategory(to.params.id)
-})
 
 // 获取banner
 
-const bannerList = ref([])
 
-const getBanner = async () => {
-    const res = await getBannerAPI({
-        distributionSite: '2'
-    })
-
-    bannerList.value = res.data.result
-}
-
-onMounted(() => {
-    getBanner()
-})
 
 </script>
 
