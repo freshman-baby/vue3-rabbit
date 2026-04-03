@@ -1,14 +1,23 @@
 <template>
     <div class="xtx-goods-page">
-        <div class="container">
+        <div class="container" v-if="goods.details">
             <div class="bread-container">
                 <el-breadcrumb separator=">">
                     <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-                    <el-breadcrumb-item :to="{ path: `/` }">母婴
+                    <!-- 
+                     错误原因：goods一开始{} {}.categories ->undefined
+                     1.可选链语法?.
+                     2.v-if 手动控制渲染时机 保证只有数据存在才渲染
+                    -->
+                    <el-breadcrumb-item :to="{ path: `/category/${goods.categories?.[1].id}` }">{{ 
+                    goods.categories?.[1].name
+                    }}
                     </el-breadcrumb-item>
-                    <el-breadcrumb-item :to="{ path: `/` }">跑步鞋
+                    <el-breadcrumb-item :to="{ path: `/category/sub/${goods.categories?.[0].id}` }">{{ 
+                    goods.categories?.[0].name
+                    }}
                     </el-breadcrumb-item>
-                    <el-breadcrumb-item>抓绒保暖，毛毛虫子儿童运动鞋</el-breadcrumb-item>
+                    <el-breadcrumb-item>{{ goods.name }}</el-breadcrumb-item>
                 </el-breadcrumb>
             </div>
             <!-- 商品信息 -->
@@ -110,6 +119,20 @@
 </template>
     
 <script setup lang='js'>
+import { getDetail } from '@/apis/detail';
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
+
+const goods = ref({})
+const route = useRoute()
+const getGoods = async ()=>{
+    const res = await getDetail(route.params.id)
+    console.log(res);
+    
+    goods.value = res.data.result
+}
+
+onMounted(()=>getGoods())
     
 </script>
     
