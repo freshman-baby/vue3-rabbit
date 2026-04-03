@@ -26,14 +26,47 @@
 </template>
     
 <script setup lang='js'>
-import { ref } from 'vue';
+import { ref,watch } from 'vue';
+import { useMouseInElement } from '@vueuse/core'
 
 const activeIndex = ref(0)
 
 const enterhandler = (i)=>{
     activeIndex.value = i
 }
-    
+
+// 2.获取鼠标相对位置
+const target = ref(null)
+const { x, y, isOutside } = useMouseInElement(target)
+
+// 3.控制滑块跟随鼠标移动（监听x/y变化）
+const left = ref(0)
+const top = ref(0)
+watch([x,y],()=>{
+    // 横向
+    if(x.value>100&&x.value<300){
+        left.value = x.value - 100
+    }
+    // 纵向
+    if(y.value>100&&y.value<300){
+        top.value = y.value - 100
+    }
+
+    // 处理边界
+    if(x.value>300){
+        left.value=200
+    }
+    if(x.value<100){
+        left.value=0
+    }
+    if(y.value>300){
+        top.value=200
+    }
+    if(y.value<100){
+        top.value=0
+    }
+})
+
 </script>
     
 <style scoped lang="scss">
