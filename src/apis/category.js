@@ -6,3 +6,11 @@ export function getCategoryAPI(id){
         params:{id}
     })
 }
+
+
+export function getCategoryFilterAPI(id){
+    return request({
+        url:'/category/sub/filter',
+        params:{id}
+    })
+}

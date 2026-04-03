@@ -19,16 +19,28 @@
 
             <div class="body" v-infinite-scroll="load">
                 <!-- 商品列表-->
-                <!-- <GoodsItem v-for="goods in goodList" :goods="goods" :key="goods.id" /> -->
+                <GoodsItem v-for="goods in goodList" :goods="goods" :key="goods.id" />
             </div>
         </div>
     </div>
 </template>
     
 <script setup lang='js'>
-import { usrCategory } from '@/views/Category/composables/usrCategory';
-const { categoryData } = usrCategory()
+import { getCategoryFilterAPI } from '@/apis/category';
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 
+// 获取面包蟹导航数据
+const categoryData = ref({})
+const route = useRoute()
+
+const getCategoryData = async ()=>{
+    const res = await getCategoryFilterAPI(route.params.id)
+    categoryData.value = res.data.result
+
+}
+
+onMounted(()=>getCategoryData())
     
 </script>
     
