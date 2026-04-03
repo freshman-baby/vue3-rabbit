@@ -19,16 +19,17 @@
 
             <div class="body" v-infinite-scroll="load">
                 <!-- 商品列表-->
-                <GoodsItem v-for="goods in goodList" :goods="goods" :key="goods.id" />
+                <Goodstem v-for="goods in goodList" :goods="goods" :key="goods.id" />
             </div>
         </div>
     </div>
 </template>
     
 <script setup lang='js'>
-import { getCategoryFilterAPI } from '@/apis/category';
+import { getCategoryFilterAPI,getSubCategoryAPI } from '@/apis/category';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import Goodstem from '../Home/components/Goodstem.vue';
 
 // 获取面包蟹导航数据
 const categoryData = ref({})
@@ -41,6 +42,23 @@ const getCategoryData = async ()=>{
 }
 
 onMounted(()=>getCategoryData())
+
+// 获取基础列表数据渲染
+const goodList = ref([])
+const reqData = ref({
+    categoryId:route.params.id,
+    page:1,
+    pageSize:20,
+    sortField:'publishTime'
+})
+
+const getGoodList = async ()=>{
+    const res = await getSubCategoryAPI(reqData.value)
+
+    goodList.value = res.data.result.items
+}
+
+onMounted(()=>getGoodList())
     
 </script>
     

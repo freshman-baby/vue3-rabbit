@@ -14,3 +14,11 @@ export function getCategoryFilterAPI(id){
         params:{id}
     })
 }
+
+export function getSubCategoryAPI(data){
+    return request({
+        url:'/category/goods/temporary',
+        method:'POST',
+        data
+    })
+}
