@@ -79,7 +79,6 @@ const load = async ()=>{
     if(res.data.result.items.length === 0){
         disabled.value = true
     }
-
 }
 </script>
     
