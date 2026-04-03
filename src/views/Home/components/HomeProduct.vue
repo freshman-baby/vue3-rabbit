@@ -11,12 +11,7 @@
                 </RouterLink>
                 <ul class="goods-list">
                     <li v-for="goods in cate.goods" :key="goods.id">
-                        <RouterLink to="/" class="goods-item">
-                            <img v-img-lazy="goods.picture" alt="">
-                            <p class="name" ellipsis>{{ goods.name }}</p>
-                            <p class="desc" ellipsis>{{ goods.desc }}</p>
-                            <p class="price">&yen;{{ goods.price }}</p>
-                        </RouterLink>
+                        <Goodstem :good="goods"></Goodstem>
                     </li>
                 </ul>
             </div>
@@ -26,6 +21,7 @@
     
 <script setup lang='js'>
     import HomePanel from './HomePanel.vue';
+    import Goodstem from './Goodstem.vue';
     import { getGoodsAPI } from '@/apis/home';
     import { onMounted, ref } from 'vue';
 
