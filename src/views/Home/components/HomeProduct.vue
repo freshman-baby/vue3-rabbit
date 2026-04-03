@@ -11,7 +11,7 @@
                 </RouterLink>
                 <ul class="goods-list">
                     <li v-for="goods in cate.goods" :key="goods.id">
-                        <Goodstem :good="goods"></Goodstem>
+                        <Goodstem :goods="goods"></Goodstem>
                     </li>
                 </ul>
             </div>

@@ -17,11 +17,11 @@
                 </el-carousel-item>
             </el-carousel>
         </div>
-        <!-- <div class="sub-list">
+        <div class="sub-list">
             <h3>全部分类</h3>
             <ul>
                 <li v-for="i in categoryData.children" :key="i.id">
-                    <RouterLink :to="`/category/sub/${i.id}`">
+                    <RouterLink to="/">
                         <img :src="i.picture" />
                         <p>{{ i.name }}</p>
                     </RouterLink>
@@ -33,9 +33,9 @@
                 <h3>- {{ item.name }}-</h3>
             </div>
             <div class="body">
-                <GoodsItem v-for="good in item.goods" :goods="good" :key="good.id" />
+                <Goodstem v-for="good in item.goods" :goods="good" :key="good.id" />
             </div>
-        </div> -->
+        </div>
 
     </div>
 </template>
@@ -45,6 +45,7 @@ import { getCategoryAPI } from '@/apis/category';
 import { getBannerAPI } from '@/apis/home';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router'
+import Goodstem from '../Home/components/Goodstem.vue'
 
 // 获取数据
 const categoryData = ref({})
