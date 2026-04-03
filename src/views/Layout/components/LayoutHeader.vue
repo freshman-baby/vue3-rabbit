@@ -6,10 +6,10 @@
             </h1>
             <ul class="app-header-nav">
                 <li>
-                    <router-link>首页</router-link>
+                    <RouterLink to="/">首页</RouterLink>
                 </li>
-                <li v-for="item in categoryStore.categoryList" :key="item.id">
-                    <router-link to="/">{{ item.name }}</router-link>
+                <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
+                    <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
                 </li>
             </ul>
             <div class="search">

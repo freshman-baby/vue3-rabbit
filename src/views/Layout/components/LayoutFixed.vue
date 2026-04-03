@@ -5,10 +5,10 @@
             <!-- 导航区域 -->
             <ul class="app-header-nav">
                 <li>
-                    <router-link>首页</router-link>
+                    <router-link to="/">首页</router-link>
                 </li>
                 <li v-for="item in categoryStore.categoryList" :key="item.id">
-                    <RouterLink to="/">
+                    <RouterLink :to="`/category/${item.id}`">
                         {{ item.name }}
                     </RouterLink>
                 </li>
