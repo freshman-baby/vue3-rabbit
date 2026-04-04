@@ -12,7 +12,7 @@ export const lazyPlugin = {
 
                 const { stop } = useIntersectionObserver(
                     el,
-                    ([entry], observerElement) => {
+                    ([entry]) => {
                         targetIsVisible.value = entry?.isIntersecting || false
                         if (targetIsVisible.value) {
                             // 进入视口区域
