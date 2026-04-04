@@ -1,5 +1,7 @@
 // axios基础封装
 import axios from "axios";
+import 'element-plus/theme-chalk/el-message.css'
+import { ElMessage } from 'element-plus'
 
 const httpInstance = axios.create({
     baseURL:'http://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -20,10 +22,23 @@ httpInstance.interceptors.request.use(function (config) {
 httpInstance.interceptors.response.use(function (response) {
     // 2xx 范围内的状态码都会触发该函数。
     // 对响应数据做点什么
-    return response;
-  }, function (error) {
+    return response.data;
+  },function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
+    if (error.response) {
+      // 服务器返回了错误响应（如 401, 500）
+      ElMessage({
+        type:'warning',
+        message: error.response.data?.msg || '请求失败'
+      })
+    } else {
+      // 网络错误或请求被取消
+      ElMessage({
+        type:'warning',
+        message: '网络连接失败'
+      })
+    }
     return Promise.reject(error);
   });
 
