@@ -42,7 +42,12 @@ const { x, y, isOutside } = useMouseInElement(target)
 // 3.控制滑块跟随鼠标移动（监听x/y变化）
 const left = ref(0)
 const top = ref(0)
-watch([x,y],()=>{
+
+const positionX = ref(0)
+const positionY = ref(0)
+watch([x,y,isOutside],()=>{
+    // 如果鼠标没有移入到盒子里面 直接不执行后面的逻辑
+    if (isOutside.value) return
     // 横向
     if(x.value>100&&x.value<300){
         left.value = x.value - 100
@@ -65,6 +70,11 @@ watch([x,y],()=>{
     if(y.value<100){
         top.value=0
     }
+
+    // 控制大图显示
+    positionX.value = -left.value * 2
+    positionY.value = -top.value * 2
+    
 })
 
 </script>
