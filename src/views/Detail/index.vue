@@ -57,7 +57,7 @@
                             <p class="g-name"> {{ goods.name }} </p>
                             <p class="g-desc"> {{ goods.desc }} </p>
                             <p class="g-price">
-                                <span>{{ goods.oldPric }}</span>
+                                <span>{{ goods.oldPrice }}</span>
                                 <span> {{ goods.price }}</span>
                             </p>
                             <div class="g-service">
@@ -76,6 +76,7 @@
                                 </dl>
                             </div>
                             <!-- sku组件 -->
+                            <XtxSku :goods="goods" @change="skuChange"/>
                             <!-- 数据组件 -->
 
                             <!-- 按钮组件 -->
@@ -128,6 +129,7 @@ import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import DetailHot from './components/DetailHot.vue';
 import IamgeView from '@/components/ImageView/index.vue'
+import XtxSku from '@/components/XtsSku/index.vue'
 
 const goods = ref({})
 const route = useRoute()
@@ -137,6 +139,11 @@ const getGoods = async ()=>{
 }
 
 onMounted(()=>getGoods())
+
+// sku规格被操作时
+const skuChange = (sku)=>{
+    console.log(sku);
+}
     
 </script>
     
