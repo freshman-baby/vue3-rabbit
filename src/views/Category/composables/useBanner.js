@@ -11,7 +11,7 @@ export function usrBanner() {
             distributionSite: '2'
         })
 
-        bannerList.value = res.data.result
+        bannerList.value = res.result
     }
 
     onMounted(() => {

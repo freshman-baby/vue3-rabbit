@@ -41,7 +41,7 @@ const getHotList = async ()=>{
         type:props.hotType
     })
     
-    hotList.value = res.data.result
+    hotList.value = res.result
     
 }
 

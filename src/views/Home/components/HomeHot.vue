@@ -25,7 +25,7 @@
     const getHotList =async ()=>{
         let res = await findHotAPI()
         
-        hotList.value = res.data.result
+        hotList.value = res.result
     }
 
     onMounted(()=>{

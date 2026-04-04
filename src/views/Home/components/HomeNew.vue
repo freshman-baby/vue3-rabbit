@@ -25,7 +25,7 @@
     const getNewList =async ()=>{
         let res = await findNewAPI()
         
-        newList.value = res.data.result
+        newList.value = res.result
     }
 
     onMounted(()=>{

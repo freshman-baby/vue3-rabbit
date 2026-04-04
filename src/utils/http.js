@@ -2,8 +2,6 @@
 import axios from "axios";
 import 'element-plus/theme-chalk/el-message.css'
 import { ElMessage } from 'element-plus'
-import { useUserStore } from "@/stores/user";
-
 
 const httpInstance = axios.create({
     baseURL:'http://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -12,11 +10,12 @@ const httpInstance = axios.create({
 
 // 拦截器
 // 添加请求拦截器
-httpInstance.interceptors.request.use(function (config) {
+httpInstance.interceptors.request.use(async function (config) {
     // 在发送请求之前做些什么
-    // 1.从pinia获取token数据
+    // 延迟导入避免循环依赖
+    const { useUserStore } = await import('@/stores/user')
     const userStore = useUserStore()
-    // 2，按照后端的要求拼接token数据
+    // 按照后端的要求拼接token数据
     const token = userStore.userInfo.token
     if(token){
       config.headers.Authorization = `Bearer ${token}`
@@ -32,15 +31,24 @@ httpInstance.interceptors.response.use(function (response) {
     // 2xx 范围内的状态码都会触发该函数。
     // 对响应数据做点什么
     return response.data;
-  },function (error) {
+  },async function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
     if (error.response) {
       // 服务器返回了错误响应（如 401, 500）
+      const { useUserStore } = await import('@/stores/user')
+      const userStore = useUserStore()
       ElMessage({
         type:'warning',
         message: error.response.data?.msg || '请求失败'
       })
+      // 1.清除本地用户数据
+      // 2.跳转登录页
+      if(error.response.status === 401){
+        userStore.clearUserInfo()
+        const router = (await import('@/router')).default
+        router.push('/login')
+      }
     } else {
       // 网络错误或请求被取消
       ElMessage({

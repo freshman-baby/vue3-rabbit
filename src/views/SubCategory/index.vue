@@ -37,7 +37,7 @@ const route = useRoute()
 
 const getCategoryData = async ()=>{
     const res = await getCategoryFilterAPI(route.params.id)
-    categoryData.value = res.data.result
+    categoryData.value = res.result
 
 }
 
@@ -55,7 +55,7 @@ const reqData = ref({
 const getGoodList = async ()=>{
     const res = await getSubCategoryAPI(reqData.value)
 
-    goodList.value = res.data.result.items
+    goodList.value = res.result.items
 }
 
 onMounted(()=>getGoodList())
@@ -76,7 +76,7 @@ const load = async ()=>{
     goodList.value = [...goodList.value,...res.data.result.items]
 
     // 加载完毕停止监听
-    if(res.data.result.items.length === 0){
+    if(res.result.items.length === 0){
         disabled.value = true
     }
 }
