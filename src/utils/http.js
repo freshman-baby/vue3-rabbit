@@ -13,7 +13,7 @@ const httpInstance = axios.create({
 httpInstance.interceptors.request.use(async function (config) {
     // 在发送请求之前做些什么
     // 延迟导入避免循环依赖
-    const { useUserStore } = await import('@/stores/user')
+    const { useUserStore } = await import('@/stores/userStore')
     const userStore = useUserStore()
     // 按照后端的要求拼接token数据
     const token = userStore.userInfo.token
@@ -36,7 +36,7 @@ httpInstance.interceptors.response.use(function (response) {
     // 对响应错误做点什么
     if (error.response) {
       // 服务器返回了错误响应（如 401, 500）
-      const { useUserStore } = await import('@/stores/user')
+      const { useUserStore } = await import('@/stores/userStore')
       const userStore = useUserStore()
       ElMessage({
         type:'warning',
