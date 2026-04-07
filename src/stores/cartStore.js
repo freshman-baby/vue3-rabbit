@@ -22,6 +22,13 @@ export const useCartStore = defineStore('cart',()=>{
     const delCart = (skuId)=>{
         cartList.value = cartList.value.filter(item=>item.skuId !== skuId)
     }
+
+    // 单选功能
+    const singleCheck = (skuId,selected)=>{
+        const item = cartList.value.find(item=>item.skuId===skuId)
+        item.selected = selected
+    }
+
     // 计算属性
     // 总得数量
     const allCount = computed(()=>{
@@ -36,7 +43,8 @@ export const useCartStore = defineStore('cart',()=>{
         allCount,
         allPrice,
         addCart,
-        delCart
+        delCart,
+        singleCheck
     }
 },{
     persist:true

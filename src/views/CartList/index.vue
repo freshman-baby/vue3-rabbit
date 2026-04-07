@@ -20,7 +20,7 @@
                         <tr v-for="i in cartStore.cartList" :key="i.id">
                             <td>
                                 <!-- 单选框 -->
-                                <el-checkbox :model-value="false"/>
+                                <el-checkbox :model-value="i.selected" @change="(selected)=>singleCheck(i,selected)"/>
                             </td>
                             <td>
                                 <div class="goods">
@@ -86,6 +86,11 @@
 <script setup lang='js'>
     import { useCartStore } from '@/stores/cartStore';
     const cartStore = useCartStore()
+
+    const singleCheck = (i,selected)=>{
+        console.log(i,selected);
+        cartStore.singleCheck(i.skuId,selected)
+    }
 </script>
     
 <style scoped lang="scss">
