@@ -89,6 +89,17 @@
 </template>
     
 <script setup lang='js'>
+// tab列表
+const tabTypes = [
+    { name: "all", label: "全部订单" },
+    { name: "unpay", label: "待付款" },
+    { name: "deliver", label: "待发货" },
+    { name: "receive", label: "待收货" },
+    { name: "comment", label: "待评价" },
+    { name: "complete", label: "已完成" },
+    { name: "cancel", label: "已取消" }
+]
+
 import { getUserOrder } from '@/apis/order';
 import { onMounted, ref } from 'vue';
 // 获取订单列表
@@ -104,7 +115,12 @@ const getOrderList = async ()=>{
 }
 
 onMounted(()=>getOrderList())
-    
+
+// tab切换
+const tabChange = (type)=>{
+    params.value.orderState = type
+    getOrderList()
+}
 </script>
     
 <style scoped lang="scss">
