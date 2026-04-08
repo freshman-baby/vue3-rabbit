@@ -27,15 +27,27 @@
             <div class="header">
                 <h4 data-v-bcb266e0="">猜你喜欢</h4>
             </div>
-            likeList
-            <div class="goods-list" v-if="likeList.length">
-                <GoodsItem v-for="goods in likeList" :key="goods.id" :goods="goods" />
+            <div class="goods-list">
+                <Goodstem v-for="goods in likeList" :key="goods.id" :goods="goods" />
             </div>
         </div>
     </div>
 </template>
     
-<script setup lang='ts'>
+<script setup lang='js'>
+import { useUserStore } from '@/stores/userStore';
+import { getLikeListAPI } from '@/apis/user';
+import { onMounted, ref } from 'vue';
+import Goodstem from '@/views/Home/components/Goodstem.vue';
+const userStore = useUserStore()
+
+const likeList = ref([])
+const getLikeList = async ()=>{
+    const res = await getLikeListAPI({limit:4})
+    likeList.value = res.result
+}
+
+onMounted(()=>getLikeList())
     
 </script>
     

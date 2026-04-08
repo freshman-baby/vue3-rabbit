@@ -12,3 +12,13 @@ export const loginAPI = ({account,password})=>{
         }
     })
 }
+
+export const getLikeListAPI = ({limit=4})=>{
+    return require({
+        url:'/goods/relevant',
+        params:{
+            limit
+        }
+    })
+}
+
