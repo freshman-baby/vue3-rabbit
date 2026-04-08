@@ -19,7 +19,7 @@
                 <div class="item">
                     <p>支付平台</p>
                     <a class="btn wx" href="javascript:;"></a>
-                    <a class="btn alipay" href="javascript:;"></a>
+                    <a class="btn alipay" :href="payUrl"></a>
                 </div>
                 <div class="item">
                     <p>支付方式</p>
@@ -47,6 +47,13 @@ const getPayInfo = async ()=>{
 }
 
 onMounted(()=>getPayInfo())
+
+// 跳转支付
+// 携带订单id以及回调地址跳转支付地址
+const baseURL = 'http://pcapi-xiaotuxian-front-devtest.itheima.net/'
+const backURL = 'http://127.0.0.1:5173/paycallback'
+const redirectUrl = encodeURIComponent(backURL)
+const payUrl = `${baseURL}pay/aliPay?orderId=${route.query.id}&redirect=${redirectUrl}`
 </script>
     
 <style scoped lang="scss">
