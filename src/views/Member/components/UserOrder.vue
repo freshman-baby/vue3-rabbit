@@ -88,7 +88,22 @@
 
 </template>
     
-<script setup lang='ts'>
+<script setup lang='js'>
+import { getUserOrder } from '@/apis/order';
+import { onMounted, ref } from 'vue';
+// 获取订单列表
+const orderList = ref([])
+const params = ref({
+    orderState:0,
+    page:1,
+    pageSize:2
+})
+const getOrderList = async ()=>{
+    const res = await getUserOrder(params)
+    orderList.value = res.result.items
+}
+
+onMounted(()=>getOrderList())
     
 </script>
     
