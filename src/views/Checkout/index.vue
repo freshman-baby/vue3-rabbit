@@ -15,8 +15,8 @@
                             </ul>
                         </div>
                         <div class="action">
-                            <el-button size="large" @click="showDialog=true">切换地址</el-button>
-                            <el-button size="large">添加地址</el-button>
+                            <el-button size="large" @click="showDialog = true">切换地址</el-button>
+                            <el-button size="large" @click="showAddress = true">添加地址</el-button>
                         </div>
                     </div>
                 </div>
@@ -96,10 +96,9 @@
         </div>
     </div>
     <!-- 切换地址 -->
-    <!-- 切换地址 -->
     <el-dialog v-model="showDialog" title="切换收货地址" width="30%" center>
-        <div class="addressWrapper">
-            <div class="text item" :class="{active:item.id === activeAddress.id}" @click="switchAddress(item)"
+        <div class="addressWrapper" v-if="checkInfo.userAddresses">
+            <div class="text item" :class="{ active: activeAddress && item.id === activeAddress.id }" @click="switchAddress(item)"
                 v-for="item in checkInfo.userAddresses" :key="item.id">
                 <ul>
                     <li><span>收<i />货<i />人：</span>{{ item.receiver }} </li>
@@ -116,72 +115,124 @@
         </template>
     </el-dialog>
     <!-- 添加地址 -->
-
-
-
+    <el-dialog v-model="showAddress" title="添加收货地址" width="30%" center>
+        <el-form :model="form" label-width="auto" :rules="rules">
+            <el-form-item label="收货人" prop="receiver">
+                <el-input v-model="form.receiver" />
+            </el-form-item>
+            <el-form-item label="联系方式" prop="contact">
+                <el-input v-model="form.contact" />
+            </el-form-item>
+            <el-form-item label="收货地址" prop="address">
+                <el-input v-model="form.address" />
+            </el-form-item>
+        </el-form>
+        <template #footer>
+            <span class="dialog-footer">
+                <el-button>取消</el-button>
+                <el-button type="primary" @click="confirmAdd">确定</el-button>
+            </span>
+        </template>
+    </el-dialog>
     <!-- 添加地址 -->
 </template>
-    
+
 <script setup lang='js'>
-import { getCheckInfoAPI,createOrderAPI } from '@/apis/checkout';
+import { getCheckInfoAPI, createOrderAPI, addAddressAPI } from '@/apis/checkout';
 import { useRouter } from 'vue-router';
-import { onMounted, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { useCartStore } from '@/stores/cartStore';
 const cartStor = useCartStore()
 const router = useRouter()
 const checkInfo = ref({}) // 订单对象
 const curAddress = ref({})
-const getCheckInfo = async ()=>{
+const getCheckInfo = async () => {
     const res = await getCheckInfoAPI()
     checkInfo.value = res.result
     // 适配默认地址
-    const item = checkInfo.value.userAddresses.find(item=>item.isDefault === 0)
+    const item = checkInfo.value.userAddresses.find(item => item.isDefault === 0)
     curAddress.value = item
 }
-onMounted(()=>getCheckInfo())
+onMounted(() => getCheckInfo())
 
 // 控制弹窗打开
 const showDialog = ref(false)
 
 // 切换地址
 const activeAddress = ref({})
-const switchAddress = (item)=>{
+const switchAddress = (item) => {
     activeAddress.value = item
 }
-const confirm = ()=>{
+const confirm = () => {
     curAddress.value = activeAddress.value
     showDialog.value = false
     activeAddress.value = {}
 }
 
 // 创建订单
-const createOrder = async ()=>{
+const createOrder = async () => {
     const res = await createOrderAPI({
-        deliveryTimeType:1,
-        payType:1,
-        payChannel:1,
-        buyerMessage:'',
-        goods:checkInfo.value.goods.map(item=>{
+        deliveryTimeType: 1,
+        payType: 1,
+        payChannel: 1,
+        buyerMessage: '',
+        goods: checkInfo.value.goods.map(item => {
             return {
-                skuId:item.skuId,
-                count:item.count
+                skuId: item.skuId,
+                count: item.count
             }
         }),
-        addressId:curAddress.value.id
+        addressId: curAddress.value.id
     })
     const orderId = res.result.id
-    
+
     router.push({
-        path:'/pay',
-        query:{
-            id:orderId
+        path: '/pay',
+        query: {
+            id: orderId
         }
     })
     // 更新购物车
     cartStor.updateNewList()
 }
+
+// 添加地址
+const showAddress = ref(false)
+
+const form = ref({
+    receiver: '',
+    contact:'',
+    provinceCode:'210000',
+    cityCode:'210202',
+    countyCode:'210202',
+    address:'',
+    postalCode:'111006',
+    addressTags:'家里',
+    isDefault:1,
+    fullLocation:'狗熊岭'
+})
+const confirmAdd = async ()=>{
+    // 调用API
+    await addAddressAPI(form.value)
+    showAddress.value = false
+    form.value.reactive = ''
+    form.value.contact = ''
+    form.value.address = ''
+}
+const rules = reactive({
+    receiver:[
+        {required:true,trigger:'blur',message:'请输入姓名'}
+    ],
+    contact:[
+        {required:true,trigger:'blur',message:'请输入手机号'},
+        {min:11,max:11,trigger:'blur',message:'请输入正确的手机号'}
+    ],
+    address:[
+        {required:true,trigger:'blur',message:'请输入地址'}
+    ],
+})
 </script>
-    
+
 <style scoped lang="scss">
 .xtx-pay-checkout-page {
     margin-top: 20px;

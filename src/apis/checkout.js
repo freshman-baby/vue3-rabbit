@@ -24,3 +24,41 @@ export const createOrderAPI = (data)=>{
         data
     })
 }
+
+// 添加地址
+export const addAddressAPI = (data)=>{
+    const userStore = useUserStore()
+    return request({
+        url:'/member/address',
+        method:'POST',
+        headers:{
+            'Authorization':`${userStore.userInfo.token}`
+        },
+        data
+    })
+}
+
+// 添加地址
+export const upAddressAPI = (data)=>{
+    const userStore = useUserStore()
+    return request({
+        url:`/member/address/${data.id}`,
+        method:'PUT',
+        headers:{
+            'Authorization':`${userStore.userInfo.token}`
+        },
+        data
+    })
+}
+
+// 添加地址
+export const delAddressAPI = (id)=>{
+    const userStore = useUserStore()
+    return request({
+        url:`/member/address/${id}`,
+        method:'DELETE',
+        headers:{
+            'Authorization':`${userStore.userInfo.token}`
+        }
+    })
+}
