@@ -7,7 +7,7 @@
                 <div class="holder-container" v-if="orderList.length === 0">
                     <el-empty description="暂无订单数据" />
                 </div>
-                <div v-else>
+                <div>
                     <!-- 订单列表 -->
                     <div class="order-item" v-for="order in orderList" :key="order.id">
                         <div class="head">
@@ -104,6 +104,7 @@ import { getUserOrder } from '@/apis/order';
 import { onMounted, ref } from 'vue';
 // 获取订单列表
 const orderList = ref([])
+const total = ref(0) 
 const params = ref({
     orderState:0,
     page:1,
@@ -112,6 +113,7 @@ const params = ref({
 const getOrderList = async ()=>{
     const res = await getUserOrder(params)
     orderList.value = res.result.items
+    total.value = res.result.counts
 }
 
 onMounted(()=>getOrderList())
@@ -119,6 +121,12 @@ onMounted(()=>getOrderList())
 // tab切换
 const tabChange = (type)=>{
     params.value.orderState = type
+    getOrderList()
+}
+
+// 页数切换
+const pageChange = (page)=>{
+    params.value.page = page
     getOrderList()
 }
 </script>
