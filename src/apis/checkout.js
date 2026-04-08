@@ -11,3 +11,16 @@ export const getCheckInfoAPI = ()=>{
         }
     })
 }
+
+// 创建订单
+export const createOrderAPI = (data)=>{
+    const userStore = useUserStore()
+    return request({
+        url:'/member/order',
+        method:'POST',
+        headers:{
+            'Authorization':`${userStore.userInfo.token}`
+        },
+        data
+    })
+}
